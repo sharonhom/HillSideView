@@ -18,13 +18,19 @@ filters:
     include_only:
       - column: 'LCSC'
         regex: '^C\d+'
+  - name: fix_rotations
+    comment: Override built-in JLCPCB rotation for U2 (SRV05-4)
+    type: rot_footprint
+    extend: true
+    rotations:
+      - ['^SOT-23-6_Handsoldering_threenumbered', 0]
 
 variants:
   - name: rotated
-    comment: 'A place holder for the built in rotation filter for JLCPCB'
+    comment: 'Built-in JLCPCB rotation filter with U2 override'
     type: kibom
     variant: rotated
-    pre_transform: _rot_footprint
+    pre_transform: fix_rotations
 
 outputs:
   ####
