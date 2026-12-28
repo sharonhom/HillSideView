@@ -51,7 +51,7 @@ jobs:
       #    ls -la . pcba
 
       - name: Upload Gerber zip, BOM, position 
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ env.BOARD }}-gerber-and-pcba
           path: |
@@ -68,7 +68,7 @@ jobs:
         
       - name: Upload Logs
         if: ${{ always() }}
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ env.BOARD }}_logs_fab
           path: |
