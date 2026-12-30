@@ -13,7 +13,12 @@ def main():
         #assert row['Layer'] == 'top'
 
         row['Layer'] = 'bottom'
-        row['Rotation'] = f"{(float(row['Rotation']) + 180) % 360:10.6f}"
+        rot = float(row['Rotation'])
+        if row['Package'] == 'SOT-23':
+            new_rot = (180 - rot) % 360
+        else:
+            new_rot = (rot + 180) % 360
+        row['Rotation'] = f"{new_rot:10.6f}"
 
         writer.writerow(row)
 
